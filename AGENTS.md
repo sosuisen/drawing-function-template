@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-This repository makes one **drawing function** for the app sss-zine.
+This repository makes one **drawing function** for the app [sss-zine](https://github.com/sosuisen/sss-zine).
 A drawing function is a plugin written in Rust. It takes a few values from the user of the app and returns a figure as an SVG text.
 You help the developer of this repository to write it.
 
