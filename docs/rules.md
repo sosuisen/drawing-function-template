@@ -8,7 +8,7 @@ Do not change this file in your own repository. It is here for you to read.
 The source of these rules is the API document of sss-zine:
 <https://github.com/sosuisen/sss-zine/blob/33da53bf7e9bef3c28d24353d297222b6599ad3d/docs/drawing-function-api.md> (in Japanese).
 This document takes from it the rules that matter to an author.
-It was taken from commit `ddee602` of sss-zine.
+It was taken from the version of that link.
 When the two differ, the API document is right.
 
 ## Words
@@ -77,7 +77,7 @@ enum Outline {
 - The struct must be `pub`. Call `export!(Star);` once, at the root of `src/lib.rs`. Do not name the struct `DrawingFunction`: the SDK uses this name.
 - The fields of the struct are the fields of the drawing function, in the same order. The app shows them from top to bottom in this order.
 - `label` is what the user reads beside the entry. Write it in English with `en` and in Japanese with `ja`. Neither text may be empty.
-  - The app shows the text in its own language. When that text is missing, it shows the English one.
+  - The app shows the text in its own language. When that text is missing, it shows the English one. When the English one is missing too, it shows the text that you wrote.
   - You may write only one of the two. `label = "..."` and `#[label("...")]` without a language are English.
   - `name` and `description` follow the same rules as `label`. `name = "..."` and `description = "..."` without a language are English.
 - The name of a field is the name of the Rust field. The app keeps the values of a saved figure by these names. `#[field(name = "...")]` gives another name.
@@ -253,6 +253,7 @@ What this means for you:
 - All the images of one SVG can have about 40 million pixels together, counted each time an image is drawn. That is two drawings of a 4096×4096 image, 38 of a 1024×1024 image, or about 600 of a 256×256 image.
 - The app reads the size of PNG, JPEG, WebP, GIF and BMP images. Any other `data:` value counts as a 4096×4096 image. An image above 4096×4096 pixels is not drawn.
 - A reference that comes back to itself, and a chain of more than 100 references, are refused.
+- Do not give an `id` the same name as a color value, such as `fff`. A color such as `fill="#fff"` also counts as a reference to the element with the `id` `fff`.
 - The count is an estimate on the safe side. It may refuse an SVG that would in fact draw fast.
 
 ## The plugin version
