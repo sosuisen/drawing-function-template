@@ -96,7 +96,7 @@ enum Outline {
 
 - `min` must not be above `max`. `default` must be from `min` to `max`.
 - A choice needs at least one variant.
-- A color has no opacity. A drawing function that needs opacity takes it in its own number field. The reason is in [ADR 020](https://github.com/sosuisen/sss-zine/blob/938e317e2997a76e26a6a1cc34fb399d6d73bdd0/docs/adr/adr-020-color-without-opacity.md) of sss-zine (in Japanese).
+- A color has no opacity. A drawing function that needs opacity takes it in its own number field.
 - The code does not compile when the definition breaks one of these rules.
 
 ### Four things that the compiler does not catch
@@ -137,7 +137,6 @@ impl Draw for Star {
 
 The app passes the frame size to your drawing function.
 With it, you can draw for the shape of the frame. A circle can stay round in a wide frame. A line can keep its width in a large frame.
-The reasons of these rules are in two documents of sss-zine: [ADR 018](https://github.com/sosuisen/sss-zine/blob/938e317e2997a76e26a6a1cc34fb399d6d73bdd0/docs/adr/adr-018-frame-size-for-drawing-functions.md) and [ADR 019](https://github.com/sosuisen/sss-zine/blob/938e317e2997a76e26a6a1cc34fb399d6d73bdd0/docs/adr/adr-019-rotation-and-frames-in-hundredths-of-a-pixel.md) (in Japanese).
 
 `Frame` gives three numbers.
 

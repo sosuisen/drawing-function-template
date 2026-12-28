@@ -96,7 +96,7 @@ enum Outline {
 
 - `min`は、`max`以下にします。`default`は、`min`から`max`までにします。
 - 選択には、バリアントが1つ以上要ります。
-- 色は、不透明度を持ちません。不透明度が要る描画関数は、自分の数の欄で受け取ります。理由は、sss-zineの[ADR 020](https://github.com/sosuisen/sss-zine/blob/938e317e2997a76e26a6a1cc34fb399d6d73bdd0/docs/adr/adr-020-color-without-opacity.md)にあります。
+- 色は、不透明度を持ちません。不透明度が要る描画関数は、自分の数の欄で受け取ります。
 - 定義がこれらの決まりを破ると、コードはコンパイルできません。
 
 ### コンパイルでは止まらない、4つのこと
@@ -137,7 +137,6 @@ impl Draw for Star {
 
 アプリは、描画関数に、枠の大きさを渡します。
 これを使うと、枠の形に合わせて描けます。横長の枠でも、丸を丸のまま描けます。大きな枠でも、線の太さを同じに保てます。
-この決まりの理由は、sss-zineの2つの文書にあります。[ADR 018](https://github.com/sosuisen/sss-zine/blob/938e317e2997a76e26a6a1cc34fb399d6d73bdd0/docs/adr/adr-018-frame-size-for-drawing-functions.md)と[ADR 019](https://github.com/sosuisen/sss-zine/blob/938e317e2997a76e26a6a1cc34fb399d6d73bdd0/docs/adr/adr-019-rotation-and-frames-in-hundredths-of-a-pixel.md)です。
 
 `Frame`は、3つの数を返します。
 
