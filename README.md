@@ -8,6 +8,14 @@ You write it in Rust. The plugin file is a WebAssembly file.
 
 The template has one sample: a star. Change it into your own drawing function.
 
+## Getting started
+
+The steps are below. A coding agent makes them easy. Give it this instruction:
+
+```
+I want to make a drawing function. Please do the work as AGENTS.md of the repository https://github.com/sosuisen/drawing-function-template/ tells.
+```
+
 ## What you need
 
 - [Rust](https://rustup.rs/), installed with rustup. rustup installs the right version and the WebAssembly target by itself when you first run cargo here.
